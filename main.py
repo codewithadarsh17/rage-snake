@@ -41,5 +41,30 @@ def message(msg, color, y_displace=0, font=font_style):
     y_pos = height / 2 + y_displace
 
     dis.blit(mesg, [x_pos, y_pos])
-    
+
+    #looops
+
+def game_intro():
+    intro = True
+
+    while intro:
+        dis.fill(black)
+        message("Welcome to snake game", blue, -50)
+        message("Press C to Play", green, 20)
+        message("Press Q to Quit", red, 60)
+
+        pygame.display.update()
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                pygame.quit()
+                quit()
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K.q:
+                    pygame.quit()
+                    quit()
+                if event.key == pygame.K_c:
+                    intro = False
+                    
+
+
 
