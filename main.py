@@ -64,7 +64,31 @@ def game_intro():
                     quit()
                 if event.key == pygame.K_c:
                     intro = False
-                    
+def gameloop():
+    game_over = False
+    game_close = False
+    x1 = width / 2
+    y1 = height / 2
+    x1_change = 0
+    y1_change = 0
+    snake_List = []
+    Length_of_snake = 1
+    score = 0
+    current_speed = base_speed
+
+    trap_active = False
+    trapx = -100
+    trapy = -100
+
+    def spawn_food():
+        return round(random.randrange(0, width - snake_block) / 10.0) * 10.0
+    foodx = spawn_food()
+    foody = spawn_food()
+    
+
+
+
+
 
 
 
