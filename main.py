@@ -16,8 +16,7 @@ height = 400
 dis = pygame.display.set_mode((width, height))
 pygame.display.set_caption("Totally normal snake game XD")
 
-clock = pygame.time.clock()
-
+clock = pygame.time.Clock()
 
 snake_block = 10
 base_speed = 15
@@ -64,7 +63,7 @@ def game_intro():
                     quit()
                 if event.key == pygame.K_c:
                     intro = False
-def gameloop():
+def gameLoop():
     game_over = False
     game_close = False
     x1 = width / 2
@@ -82,13 +81,32 @@ def gameloop():
 
     def spawn_food():
         return round(random.randrange(0, width - snake_block) / 10.0) * 10.0
+    
     foodx = spawn_food()
     foody = spawn_food()
-    
 
+    while not game_over:
+        while game_close == True:
+            dis.fill(black)
+            message("You got TROLLED! score: " + str(score), red, -20)
+            message("Press C-Play Again or Q-Quit", green, 20)
+            pygame.display.update()
 
+            for event in pygame.event.get():
+                if event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_q:
+                        game_over = True
+                        game_close = False
+                    if event.key == pygame.K_c:
+                        gameLoop()
 
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                game_over = True
 
-
+    pygame.quit()
+    quit()
+    game_intro()
+    gameLoop()
 
 
