@@ -121,14 +121,37 @@ def gameLoop():
             game_close = True
         x1 += x1_change
         y1 += y1_change
+        dis.fill(black)
 
+        pygame.draw.rect(dis, red, [foodx, foody, snake_block, snake_block]) #snake on the sreeen
+
+        snake_Head = []
+        snake_Head.append(x1)
+        snake_Head.append(y1)
+        snake_List.append(snake_Head)
+
+        if len(snake_List) > Length_of_snake:
+            del snake_List[0]
+
+        for x in snake_List[:-1]:
+            if x == snake_Head:
+                game_close = True
+        our_snake(snake_block, snake_List)
+
+        pygame.display.update()
+        clock.tick(current_speed)
+
+
+            
+        our_snake(snake_block, snake_List)
+
+        pygame.displa
 
         pygame.quit()
         quit()
 
 game_intro()
 gameLoop()
- 
 
 
 
