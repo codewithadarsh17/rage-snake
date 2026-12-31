@@ -58,7 +58,7 @@ def game_intro():
                 pygame.quit()
                 quit()
             if event.type == pygame.KEYDOWN:
-                if event.key == pygame.K.q:
+                if event.key == pygame.K_q:
                     pygame.quit()
                     quit()
                 if event.key == pygame.K_c:
@@ -139,19 +139,28 @@ def gameLoop():
         our_snake(snake_block, snake_List)
 
         pygame.display.update()
+        if x1 == foodx and y1 ==foody:
+            foodx = spawn_food()
+            foody = spawn_food()
+
+            Length_of_snake += 1
+            score += 10
+
+            print("Grabbed food!!! Score is now:", score)
+
         clock.tick(current_speed)
 
-
-            
         our_snake(snake_block, snake_List)
+        pygame.display
 
-        pygame.displa
-
-        pygame.quit()
-        quit()
+    pygame.quit()
+    quit()
 
 game_intro()
 gameLoop()
+
+
+
 
 
 
