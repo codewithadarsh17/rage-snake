@@ -121,9 +121,18 @@ def gameLoop():
             game_close = True
         x1 += x1_change
         y1 += y1_change
+        if score >= 20:
+            if abs(x1 - foodx) < 30 and abs(y1 - foody) < 30:
+                if random.randint(1, 5) == 1:
+                    foodx = spawn_food()
+                    foody = spawn_food()
+                    print("apple ran away lol")
+
         dis.fill(black)
 
-        pygame.draw.rect(dis, red, [foodx, foody, snake_block, snake_block]) #snake on the sreeen
+        pygame.draw.rect(dis, red, [foodx, foody, snake_block, snake_block])
+        
+        pygame.draw.rect(dis, red, [trapx, trapy, snake_block, snake_block])
 
         snake_Head = []
         snake_Head.append(x1)
@@ -143,24 +152,27 @@ def gameLoop():
             foodx = spawn_food()
             foody = spawn_food()
 
+            trapx = spawn_food()
+            trapy = spawn_food()
+
+        
+            
+
             Length_of_snake += 1
             score += 10
 
             print("Grabbed food!!! Score is now:", score)
-
+        elif x1 == trapx and y1 == trapy:
+            game_close = True
         clock.tick(current_speed)
 
-        our_snake(snake_block, snake_List)
-        pygame.display
+        
 
     pygame.quit()
     quit()
 
 game_intro()
 gameLoop()
-
-
-
 
 
 
