@@ -45,14 +45,40 @@ def message(msg, color, y_displace=0, font=font_style):
 
 def game_intro():
     intro = True
+    title_font = pygame.font.SysFont("courier", 36, bold=True)
+    btn_font = pygame.font.SysFont("courier", 19, bold=True)
+    small_font = pygame.font.SysFont("courier", 15)
+
 
     while intro:
         dis.fill(black)
-        message("Welcome to snake game", blue, -50)
-        message("Press C to Play", green, 20)
-        message("Press Q to Quit", red, 60)
+        pygame.draw.rect(dis, green, [20, 20, width - 40, height - 40], 3)
+
+        title = title_font.render("SNAKE GAME", True, green)
+        dis.blit(title.get_rect(center=(width / 2, 90)))
+        sub = small_font.render("absoluterly normal snake game (no bugs trust me)", True, (220, 220, 220))
+        dis.blit(sub.get_rect(center=(width / 2, 128)))
+
+        for bx in [220, 240, 260, 280]:
+            pygame.draw.rect(dis, (50, 153, 213), [bx, 175, 18, 18])
+        pygame.draw.rect(dis, black, [292, 179, 3, 3])
+        pygame.draw.rect(dis, black, [292, 187, 3, 3])
+        pygame.draw.rect(dis, red, [360, 175, 18, 18])
+
+        pygame.draw.rect(dis, green, [190, 235,220, 45], 2)
+        play_txt = btn_font.render("PRESS C TO PLAY", True, green)
+        dis.blit(play_txt, play_txt.get_rect(center=(width / 2, 257)))   #diplay surface
+
+        quit_txt = small_font.render ("PRESS Q TO QUIT", True, (170, 170, 170))
+        dis.blit(quit_txt.get_rect(center=(width / 2, 300)))
+
+        ctrl_txt = small_font.render("USE ARROW KEYS TO MOVE", True, (120, 120, 120))
+        dis.blit(ctrl_txt, ctrl_txt.get_rect(center=(width / 2, 330)))
+
 
         pygame.display.update()
+        clock.tick(15)
+
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
@@ -63,6 +89,7 @@ def game_intro():
                     quit()
                 if event.key == pygame.K_c:
                     intro = False
+                                     
 def gameLoop():
     game_over = False
     game_close = False
