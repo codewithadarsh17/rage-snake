@@ -110,18 +110,42 @@ def gameLoop():
     trapx = -100
     trapy = -100
 
-    def spawn_food():
-        return round(random.randrange(0, width - snake_block) / 10.0) * 10.0
+    def spawn_food(max_size):
+        return round(random.randrange(0, max_size - snake_block) / 10.0) * 10.0
     
-    foodx = spawn_food()
-    foody = spawn_food()
+    foodx = spawn_food(width)
+    foody = spawn_food(height)
+    over_font = pygame.font.SysFont("courier", 34, bold=True)
+    btn_font = pygame.font.SysFont("courier", 17, bold=True)
+    small_font = pygame.font.SysFont("courier", 15)
 
     while not game_over:
         while game_close == True:
             dis.fill(black)
-            message("You got TROLLED! score: " + str(score), red, -20)
-            message("Press C-Play Again or Q-Quit", green, 20)
+
+            pygame.draw.rect(dis, red, [20, 20, width - 40, height - 40], 3)
+
+            title = over_font.render("YOU GOT TROLLED!", True, red)
+            dis.blit(title, title.get_rect(center=(width / 2, 85)))
+
+            score_txt = font_style.render("SCORE: " + str(score), True, (220, 220, 220))
+            dis.blit(score_txt, score_txt.get_rect(center=(width / 2, 132)))
+
+            joke1 = small_font.render("might be skill issue or broken code?", True, (255, 220, 80))
+            dis.blit(joke1, joke1.get_rect(center=(width / 2, 180)))
+
+            joke2 = small_font.render("i'll never tell :)", True, (255, 220, 80))
+            dis.blit(joke2, joke2.get_rect(center=(width / 2, 202)))
+
+            pygame.draw.rect(dis, green, [150, 245, 300, 45], 2)
+            again_txt = btn_font.render("PRESS C TO PLAY AGAIN", True, green)
+            dis.blit(again_txt, again_txt.get_rect(center=(width / 2, 267)))
+
+            quit_txt = small_font.render("PRESS Q TO QUIT", True, (170, 170, 170))
+            dis.blit(quit_txt, quit_txt.get_rect(center=(width / 2, 324)))
+
             pygame.display.update()
+            clock.tick(15)
 
             for event in pygame.event.get():
                 if event.type == pygame.KEYDOWN:
@@ -155,8 +179,8 @@ def gameLoop():
         if score >= 20:
             if abs(x1 - foodx) < 30 and abs(y1 - foody) < 30:
                 if random.randint(1, 5) == 1:
-                    foodx = spawn_food()
-                    foody = spawn_food()
+                    foodx = spawn_food(width)
+                    foody = spawn_food(height)
                     print("apple ran away lol")
 
         dis.fill(black)
@@ -179,12 +203,12 @@ def gameLoop():
         our_snake(snake_block, snake_List)
 
         pygame.display.update()
-        if x1 == foodx and y1 ==foody:
-            foodx = spawn_food()
-            foody = spawn_food()
+        if x1 == foodx and y1 == foody:
+            foodx = spawn_food(width)
+            foody = spawn_food(height)
 
-            trapx = spawn_food()
-            trapy = spawn_food()
+            foodx = spawn_food(width)
+            foody = spawn_food(height)
 
         
             
@@ -204,6 +228,5 @@ def gameLoop():
 
 game_intro()
 gameLoop()
-
 
 
