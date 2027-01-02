@@ -3,6 +3,10 @@ import random
 import time 
 
 pygame.init()
+pygame.mixer.init()
+pygame.mixer.music.load("bg_music.mp3")
+pygame.mixer.music.set_volume(0.3)
+pygame.mixer.music.play(-1)     
 
 black = (0, 0, 0)
 blue = (0, 0, 255)
@@ -55,9 +59,9 @@ def game_intro():
         pygame.draw.rect(dis, green, [20, 20, width - 40, height - 40], 3)
 
         title = title_font.render("SNAKE GAME", True, green)
-        dis.blit(title.get_rect(center=(width / 2, 90)))
+        dis.blit(title, title.get_rect(center=(width / 2, 90)))
         sub = small_font.render("absoluterly normal snake game (no bugs trust me)", True, (220, 220, 220))
-        dis.blit(sub.get_rect(center=(width / 2, 128)))
+        dis.blit(sub, sub.get_rect(center=(width / 2, 128)))
 
         for bx in [220, 240, 260, 280]:
             pygame.draw.rect(dis, (50, 153, 213), [bx, 175, 18, 18])
@@ -70,7 +74,7 @@ def game_intro():
         dis.blit(play_txt, play_txt.get_rect(center=(width / 2, 257)))   #diplay surface
 
         quit_txt = small_font.render ("PRESS Q TO QUIT", True, (170, 170, 170))
-        dis.blit(quit_txt.get_rect(center=(width / 2, 300)))
+        dis.blit(quit_txt, quit_txt.get_rect(center=(width / 2, 300)))
 
         ctrl_txt = small_font.render("USE ARROW KEYS TO MOVE", True, (120, 120, 120))
         dis.blit(ctrl_txt, ctrl_txt.get_rect(center=(width / 2, 330)))
